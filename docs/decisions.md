@@ -14,3 +14,16 @@
 | 2026-11-18 | Abundance excluded for study 693 (NAAMP) | Calling/detection index, not counts |
 | 2026-11-18 | Benchmark calibrated to real within-site SD, AR1 and noise | Within-site share of variance is only 2.8% (terrestrial) and 11% (freshwater) |
 | 2026-11-18 | Temperature effect = effect of anomalies; also report 3-yr moving average | Site + year effects identify weather-scale variation (weather vs climate) |
+| 2026-11-22 | Excluded 3 cells with missing drivers | Greenland, outside Hansen coverage; no values invented |
+| 2026-11-22 | Hansen GFC 2025 v1.13, lossyear unmasked to 0, land-only mean | Masked lossyear gave share-of-loss instead of share-of-land (bug found in test) |
+| 2026-11-22 | Drivers lagged 1 yr; climate also 3-yr mean; land cover 3-yr mean (min 1 yr for land cover, so 2002 uses 2001 only) | Drivers must precede outcome; MODIS year-to-year flicker; land data start 2001 |
+| 2026-11-22 | Forest driver = cumulative loss share since 2001 | Biodiversity responds to habitat amount; Hansen gain not annual so not used |
+| 2026-11-22 | Population: GPW 5-yearly, linear interpolation on log scale | Only 5-yearly data available; effect expected to be weakly identified |
+| 2026-11-22 | Outcome years 2002-2019 | First year with all lagged drivers |
+| 2026-11-22 | Treatments: temp_3y, prec_3y, cumloss_lag1, crop_3y + temp_3y x cumloss_lag1 | Enough within-site variation; within-site correlations all < 0.2 except overlapping temp specs |
+| 2026-11-22 | temp_lag1, prec_lag1 as robustness specs | 3-yr means closer to climate (weather vs climate critique) |
+| 2026-11-22 | Urban and population as controls only, not treatments | Urban unchanged in 90% of sites; population is interpolated (no usable within variation) |
+| 2026-11-22 | Cropland effect reported with caveats | No change in 45% of terrestrial sites; MODIS flicker adds measurement error (attenuation) |
+| 2026-11-22 | Spatial confounder = 50% driver-based + 50% independent random field | Benchmark must not be tailored to the method's spatial features |
+| 2026-11-22 | Our method M6: within-site targets + distributional Mundlak features + kNN spatial lags of driver shocks + program x space clustering | Econometric CRE-DML (M5) biased when ~97% of variance is between sites |
+| 2026-11-22 | Quick benchmark: 7 scenarios x 5 repeats; LightGBM nuisance; 5 folds grouped by program | Check before full run |
