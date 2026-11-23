@@ -178,6 +178,8 @@ def simulate(prep: dict, scenario: dict, effects: dict, seed: int):
 
     signal = Tz @ tau + gamma * prep["inter"] + h * prep["zb_temp"][site] * Tz[:, 0]
     conf = scenario.get("kS", 0.0) * sw * prep["S"] + scenario.get("kX", 0.0) * sw * prep["gX"]
+    for name, k in scenario.get("extra", {}).items():          # extra confounders, e.g. C_trend
+        conf = conf + k * sw * prep[name]
 
     # noise fills the rest so the WITHIN-site variance matches the real data (x noise multiplier)
     sys_w = demean_2way(signal + conf, site, year)
@@ -219,6 +221,7 @@ SCENARIOS = {
     "S5_all_null":     dict(kA=0.8, kX=0.3, kS=0.3, null=True),
     "S6_all_het":      dict(kA=0.8, kX=0.3, kS=0.3, het=1.0),
     "S7_all_lownoise": dict(kA=0.8, kX=0.3, kS=0.3, noise=0.5),
+    "S8_trend":        dict(kA=0.8, kX=0.3, extra={"C_trend": 0.3}),
 }
 
 EFFECTS = {             # in units of the real within-site SD of the outcome, per 1 within-SD of driver
