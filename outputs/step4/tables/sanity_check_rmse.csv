@@ -1,0 +1,7 @@
+scenario,ORACLE (FE + true confounders),pooled OLS,two-way FE
+S0_clean,0.013,0.053,0.01
+S1_site,0.013,0.578,0.01
+S2_site_nonlinX,0.013,0.59,0.062
+S3_spatial,0.013,0.054,0.155
+S4_all,0.013,0.598,0.21
+S5_all_null,0.012,0.598,0.21

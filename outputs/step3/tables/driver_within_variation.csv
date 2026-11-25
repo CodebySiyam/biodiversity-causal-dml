@@ -1,0 +1,17 @@
+realm,driver,total_sd,within_sd,within_pct,pct_sites_no_change
+Freshwater,temp_lag1,2.9766,0.3655,1.5,0.0
+Freshwater,prec_lag1,298.9827,101.1922,11.5,0.0
+Freshwater,temp_3y,2.9324,0.196,0.4,0.0
+Freshwater,prec_3y,282.1131,52.6872,3.5,0.0
+Freshwater,cumloss_lag1,0.0322,0.0135,17.6,0.1
+Freshwater,crop_3y,0.3663,0.0189,0.3,16.1
+Freshwater,urban_3y,0.1206,0.0009,0.0,85.3
+Freshwater,logpop_lag1,1.5775,0.0322,0.0,0.1
+Terrestrial,temp_lag1,5.8158,0.5719,1.0,0.0
+Terrestrial,prec_lag1,378.7876,127.984,11.4,0.0
+Terrestrial,temp_3y,5.7721,0.2771,0.2,0.0
+Terrestrial,prec_3y,353.206,68.3961,3.7,0.0
+Terrestrial,cumloss_lag1,0.0512,0.0209,16.7,1.2
+Terrestrial,crop_3y,0.2907,0.0136,0.2,44.9
+Terrestrial,urban_3y,0.112,0.0024,0.0,89.9
+Terrestrial,logpop_lag1,1.7381,0.0333,0.0,0.3

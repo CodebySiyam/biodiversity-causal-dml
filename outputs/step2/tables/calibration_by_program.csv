@@ -1,0 +1,9 @@
+program,rows,assemblages,programs,total_sd,within_sd,ar1,median_years,noise_share
+a long-term monitoring database on fish and c,16602,1849,1,0.787,0.242,0.181,7,0.205
+north american amphibian monitoring program,10396,1198,1,0.587,0.251,0.022,8,0.669
+swedish bird survey,10658,946,1,1.166,0.218,0.038,10,0.0
+freshwater fish surveys,8812,858,1,0.575,0.32,0.028,9,0.557
+breeding birds survey north america,3371,434,1,0.216,0.068,0.116,8,0.003
+finnish electrofishing register hertta,1449,169,1,0.537,0.343,0.04,8,0.347
+the new zealand freshwater fish database - el,776,118,1,0.605,0.386,0.041,6,0.476
+animal demography unit - coordinated waterbir,688,108,1,0.747,0.31,-0.043,7,0.508

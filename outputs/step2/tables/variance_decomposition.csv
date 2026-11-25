@@ -1,0 +1,5 @@
+outcome,realm,rows,within_site_pct,within_site_and_year_pct
+log_richness,Freshwater,32010,11.4,11.3
+log_richness,Terrestrial,29311,2.8,2.8
+log_abundance,Freshwater,31957,14.0,13.9
+log_abundance,Terrestrial,29006,2.8,2.8

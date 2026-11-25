@@ -1,0 +1,7 @@
+check,value,target,pass
+Eligible assemblages,3551.0,>= 300,True
+Independent studies,104.0,>= 30,True
+Biomes with enough data,5.0,>= 4,True
+Tropical share (%),0.7,>= 5.0,False
+Top-5 studies share (%),65.3,<= 50.0,False
+In BOTH periods,1852.0,>= 150,True

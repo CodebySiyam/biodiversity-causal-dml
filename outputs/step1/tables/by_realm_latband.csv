@@ -1,0 +1,10 @@
+REALM,LAT_BAND,assemblages,studies,median_years,both_periods
+Marine,Temperate,4201,73,6.0,612
+Freshwater,Temperate,3352,96,8.0,1743
+Terrestrial,Temperate,2538,108,8.0,887
+Terrestrial,Polar,539,8,10.0,471
+Freshwater,Polar,173,3,8.0,96
+Terrestrial,Tropical,93,29,6.0,18
+Marine,Polar,67,7,7.0,17
+Marine,Tropical,58,17,6.0,12
+Freshwater,Tropical,26,5,6.0,13

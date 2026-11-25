@@ -1,0 +1,5 @@
+step,rows
+all records,11989233
+drop missing coords/year/species,11989233
+keep 2000-2023,6539195
+drop zero-abundance records,6539195

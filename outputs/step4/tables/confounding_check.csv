@@ -1,0 +1,6 @@
+trap,moves with,correlation
+spatial S (hidden),temperature shocks,0.817
+spatial S (hidden),forest-loss shocks,0.271
+"g(X) (measured X, curved effect)",temperature shocks,0.236
+"g(X) (measured X, curved effect)",forest-loss shocks,0.325
+site effect (hidden),site average temperature,0.581

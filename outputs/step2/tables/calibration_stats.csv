@@ -1,0 +1,5 @@
+outcome,realm,rows,assemblages,programs,total_sd,within_sd,ar1,median_years,noise_share
+log_richness,Freshwater,32010,3398,64,0.82,0.277,0.115,7,0.366
+log_richness,Terrestrial,29311,3147,122,1.328,0.223,0.037,8,0.402
+log_abundance,Freshwater,31957,3391,60,2.108,0.79,0.067,7,
+log_abundance,Terrestrial,18610,1912,103,1.943,0.371,0.132,8,
