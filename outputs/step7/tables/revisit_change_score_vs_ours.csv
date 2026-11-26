@@ -1,0 +1,6 @@
+driver,change_score_pct,change_score,ours_pct,ours,same_conclusion
+temp_3y,0.99,positive,-0.44,no clear effect,False
+prec_3y,-0.31,no clear effect,-0.33,no clear effect,True
+cumloss_lag1,0.69,no clear effect,-0.3,no clear effect,True
+crop_3y,0.06,no clear effect,0.06,no clear effect,True
+temp_x_loss,-0.19,no clear effect,-0.61,no clear effect,True

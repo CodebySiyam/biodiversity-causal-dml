@@ -27,3 +27,14 @@
 | 2026-11-22 | Spatial confounder = 50% driver-based + 50% independent random field | Benchmark must not be tailored to the method's spatial features |
 | 2026-11-22 | Our method M6: within-site targets + distributional Mundlak features + kNN spatial lags of driver shocks + program x space clustering | Econometric CRE-DML (M5) biased when ~97% of variance is between sites |
 | 2026-11-22 | Quick benchmark: 7 scenarios x 5 repeats; LightGBM nuisance; 5 folds grouped by program | Check before full run |
+| 2026-11-23 | M6 v2: + deviation features, interaction-aware spatial context, 3x repeated cross-fitting, t(G-1) critical values | v1 had false interaction and low coverage |
+| 2026-11-23 | Added M7 predict-then-explain (4 feature sets, SHAP + finite differences) | Tests whether predictive accuracy implies causal accuracy (RQ0) |
+| 2026-11-23 | Added S8 trending regional confounder | Realistic confounders trend; tests change scores |
+| 2026-11-23 | LightGBM 150 trees, lr 0.1 for all methods | Runtime on CPU; same for every method |
+| 2026-11-23 | Benchmark: main 8 scen x 20 reps; predict 3 x 10; ablation 3 x 10 | Resume-safe; can add repeats later |
+| Day 7 | Real-data main analysis: M1-M6 on terrestrial richness; M6 with 5 repeated cross-fits | Final estimates need stable cross-fitting |
+| Day 7 | Effects reported per typical within-site change, per natural unit, and as % richness | Readable for ecologists |
+| Day 8 | Heterogeneity = best linear projection on standardized site traits; subgroups need >=50 sites and >=3 programs | Avoid unstable small-group estimates |
+| Day 8 | Lag model: annual temperature and annual forest loss at t-1..t-4, outcome years 2005-2019 | Climate data start 2000, forest loss 2001 |
+| Day 8 | Placebo (circular time shift within site, 30 rounds) to calibrate M6 CIs; factor >= 1 only | Few dominant programs can make clustered CIs too narrow |
+| Day 8 | Interaction claimed only if M6 and two-way FE agree in sign and both CIs exclude 0 | Benchmark showed a small positive interaction bias in M6 |

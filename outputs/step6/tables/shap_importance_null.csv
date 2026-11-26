@@ -1,0 +1,5 @@
+method,crop_3y,cumloss_lag1,prec_3y,temp_3y
+M7a_predict_drivers,0.1078,0.5671,0.1775,0.8989
+M7b_predict_+controls,0.0269,0.4075,0.039,0.2019
+M7c_predict_+location,0.0283,0.3569,0.0289,0.2616
+M7d_predict_+site_means,0.0102,0.0379,0.0127,0.108
