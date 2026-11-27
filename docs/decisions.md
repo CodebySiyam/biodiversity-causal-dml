@@ -42,3 +42,11 @@
 | Day 8 | Lag model: annual temperature and annual forest loss at t-1..t-4, outcome years 2005-2019 | Climate data start 2000, forest loss 2001 |
 | Day 8 | Placebo (circular time shift within site, 30 rounds) to calibrate M6 CIs; factor >= 1 only | Few dominant programs can make clustered CIs too narrow |
 | Day 8 | Interaction claimed only if M6 and two-way FE agree in sign and both CIs exclude 0 | Benchmark showed a small positive interaction bias in M6 |
+
+## 2026-11-27 — Day 9A: inference under program dominance
+- Effective number of programs (rows) = 3.4 of 114; top-3 programs = 85% of terrestrial rows.
+- Main M6 inference switched to program cluster-jackknife (CV3) with t(G-1). Reason: two-way cluster SEs were
+  1.5-1.9x too small (jackknife and placebo agree).
+- Fixed cluster_vcov fallback (non-PSD two-way -> larger one-way matrix): src/analysis/inference.py.
+- Taxon/biome subgroup results withdrawn: each subgroup is dominated by one program.
+- Placebo results: see results/day9/tables/placebo_cyclic_jackknife.csv and placebo_lead_test.csv.
