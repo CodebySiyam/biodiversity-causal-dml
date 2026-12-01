@@ -38,15 +38,17 @@
 | Day 8 | Lag model: annual temperature and annual forest loss at t-1..t-4, outcome years 2005-2019 | Climate data start 2000, forest loss 2001 |
 | Day 8 | Placebo (circular time shift within site, 30 rounds) to calibrate M6 CIs; factor >= 1 only | Few dominant programs can make clustered CIs too narrow |
 | Day 8 | Interaction claimed only if M6 and two-way FE agree in sign and both CIs exclude 0 | Benchmark showed a small positive interaction bias in M6 |
-| Day 8 | Heterogeneity = best linear projection on standardized site traits; subgroups need >=50 sites and >=3 programs | Avoid unstable small-group estimates |
-| Day 8 | Lag model: annual temperature and annual forest loss at t-1..t-4, outcome years 2005-2019 | Climate data start 2000, forest loss 2001 |
-| Day 8 | Placebo (circular time shift within site, 30 rounds) to calibrate M6 CIs; factor >= 1 only | Few dominant programs can make clustered CIs too narrow |
-| Day 8 | Interaction claimed only if M6 and two-way FE agree in sign and both CIs exclude 0 | Benchmark showed a small positive interaction bias in M6 |
 
 ## 2026-11-27 — Day 9A: inference under program dominance
 - Effective number of programs (rows) = 3.4 of 114; top-3 programs = 85% of terrestrial rows.
-- Main M6 inference switched to program cluster-jackknife (CV3) with t(G-1). Reason: two-way cluster SEs were
-  1.5-1.9x too small (jackknife and placebo agree).
-- Fixed cluster_vcov fallback (non-PSD two-way -> larger one-way matrix): src/analysis/inference.py.
-- Taxon/biome subgroup results withdrawn: each subgroup is dominated by one program.
-- Placebo results: see results/day9/tables/placebo_cyclic_jackknife.csv and placebo_lead_test.csv.
+  Identifying weight: effective programs 2.5 (forest loss) to 5.2 (precipitation).
+- Main M6 inference = program cluster-jackknife (CV3, t(G-1)), then placebo calibration factor max(1, SD/SE).
+  Reason: cyclic-shift placebo false-positive rate (50 rounds) is 0.192 (two-way) vs 0.096 (jackknife)
+  vs 0.05 nominal. Jackknife is better but still too optimistic (forest loss SD/SE 1.41).
+- Jackknife SE / fixed two-way SE: about 2.05 temp, 2.0 forest loss; about 0.9-1.0 for prec, crop, interaction.
+  (Earlier ratios 1.5-1.8 used the old, non-PSD two-way matrix. TODO: confirm.)
+- Forest loss is "clear" under two-way (p=0.0496) but NOT under the jackknife (p=0.33).
+- Lead (future-driver) test: 9 of 10 unclear; LEAD4_temp_x_loss p=0.031 (interaction not trusted).
+- Placebo MC error: 0.031 per driver (50 rounds); pooled MC error is too small (drivers share rounds). Rerun with 200 rounds.
+- Fixed cluster_vcov fallback; taxon/biome subgroup results withdrawn (single-program).
+- Results: results/day9/tables/placebo_cyclic_jackknife.csv, placebo_lead_test.csv.

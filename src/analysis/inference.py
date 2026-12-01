@@ -156,8 +156,8 @@ def drop_fragility(y, X, groups, names, max_drop=15):
                     break
             if mode == "toward":
                 res.update(n_flip_sign=n_sign, n_clear_opposite=n_clear, n_lose_clear=n_lose,
-                           first_dropped_toward=dropped[:3])
+                           dropped_toward=dropped[:(n_clear or max_drop)])
             else:
-                res.update(n_clear_same=n_clear, first_dropped_away=dropped[:3])
+                res.update(n_clear_same=n_clear, dropped_away=dropped[:(n_clear or max_drop)])
         out.append(res)
     return pd.DataFrame(out)
